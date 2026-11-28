@@ -85,7 +85,7 @@ export function loginScreen(auth: Auth, goSignup: () => void): HTMLElement {
         smokeyBackground(),
         h('main', { class: 'login-card' },
             h('header', { class: 'login-head' },
-                h('h1', { class: 'login-mark' }, 'Treino'),
+                h('h1', { class: 'login-mark' }, 'Login'),
                 h('p', { class: 'login-line' }, 'Anote as séries e veja a carga do próximo treino.'),
             ),
             form,

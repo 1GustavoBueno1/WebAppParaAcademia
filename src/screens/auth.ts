@@ -35,7 +35,7 @@ function setFieldError(input: HTMLInputElement, error: HTMLElement, text: string
 
 function brand(): HTMLElement {
     return h('div', { class: 'brand' },
-        h('p', { class: 'brand-name' }, 'Treino'),
+        h('p', { class: 'brand-name' }, 'Login'),
         h('p', { class: 'brand-line' }, 'Anote as séries e veja a carga do próximo treino.'),
     )
 }

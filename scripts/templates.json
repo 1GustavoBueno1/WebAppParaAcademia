@@ -1,6 +1,6 @@
 {
   "fase2-gustavo": {
-    "name": "Fase 2 — Superior/Inferior",
+    "name": "Superior/Inferior",
     "days": [
       {
         "id": "superior-a",
@@ -85,16 +85,6 @@
             "targetRir": 0,
             "incrementKg": 1,
             "notes": "Falha na última série."
-          },
-          {
-            "exerciseId": "rosca-punho",
-            "name": "Rosca de punho",
-            "sets": 3,
-            "repMin": 12,
-            "repMax": 20,
-            "targetRir": 0,
-            "incrementKg": 1,
-            "notes": "Antebraço apoiado. Deixe o peso descer até os dedos abrirem. Falha na última série."
           }
         ]
       },
@@ -151,16 +141,6 @@
             "targetRir": 0,
             "incrementKg": 1,
             "notes": "Falha na última série."
-          },
-          {
-            "exerciseId": "elevacao-pernas",
-            "name": "Elevação de pernas",
-            "sets": 3,
-            "repMin": 10,
-            "repMax": 15,
-            "targetRir": 0,
-            "incrementKg": 0,
-            "notes": "Falha na última série."
           }
         ]
       },
@@ -213,20 +193,10 @@
             "name": "Peck deck",
             "sets": 3,
             "repMin": 10,
-            "repMax": 15,
+            "repMax": 12,
             "targetRir": 0,
             "incrementKg": 1,
             "notes": "Falha na última série."
-          },
-          {
-            "exerciseId": "crucifixo-inverso",
-            "name": "Crucifixo inverso",
-            "sets": 3,
-            "repMin": 12,
-            "repMax": 15,
-            "targetRir": 0,
-            "incrementKg": 1,
-            "notes": "Peck deck invertido ou halteres. Falha na última série."
           },
           {
             "exerciseId": "rosca-martelo",
@@ -295,7 +265,7 @@
             "notes": "Falha na última série."
           },
           {
-            "exerciseId": "flexora-sentada",
+            "exerciseId": "flexora-deitada",
             "name": "Flexora sentada",
             "sets": 3,
             "repMin": 10,
@@ -335,42 +305,6 @@
             "incrementKg": 2,
             "notes": "Até a pegada quase falhar.",
             "unit": "seconds"
-          }
-        ]
-      },
-      {
-        "id": "sabado-opcional",
-        "name": "Sábado opcional — ombro e braço",
-        "exercises": [
-          {
-            "exerciseId": "elevacao-lateral",
-            "name": "Elevação lateral",
-            "sets": 3,
-            "repMin": 15,
-            "repMax": 20,
-            "targetRir": 0,
-            "incrementKg": 1,
-            "notes": "Falha na última série."
-          },
-          {
-            "exerciseId": "rosca-alternada",
-            "name": "Rosca alternada",
-            "sets": 3,
-            "repMin": 10,
-            "repMax": 12,
-            "targetRir": 0,
-            "incrementKg": 1,
-            "notes": "Falha na última série."
-          },
-          {
-            "exerciseId": "triceps-testa",
-            "name": "Tríceps testa",
-            "sets": 3,
-            "repMin": 10,
-            "repMax": 12,
-            "targetRir": 0,
-            "incrementKg": 1,
-            "notes": "Falha na última série."
           }
         ]
       }

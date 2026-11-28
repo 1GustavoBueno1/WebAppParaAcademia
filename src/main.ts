@@ -85,7 +85,7 @@ async function enter(user: User): Promise<void> {
 
 function routePlans(user: User, plans: Map<string, Plan>): void {
     if (plans.size === 0) {
-        show(c => templatesScreen(depsFor(user, c), () => void enter(user)))
+        showTemplates(user)
         return
     }
     const [first] = plans.keys()
@@ -94,6 +94,11 @@ function routePlans(user: User, plans: Map<string, Plan>): void {
         return
     }
     showPlanList(user, plans)
+}
+
+/** Modelos de treino. Escolher um recarrega os planos; `back` volta sem escolher. */
+function showTemplates(user: User, back?: () => void): void {
+    show(c => templatesScreen(depsFor(user, c), () => void enter(user), back))
 }
 
 function showPlanList(user: User, plans: Map<string, Plan>): void {
@@ -107,7 +112,9 @@ function showPlan(user: User, plans: Map<string, Plan>, planId: string): void {
         return
     }
     show(c => planScreen(depsFor(user, c), plan, {
-        back: plans.size > 1 ? () => showPlanList(user, plans) : undefined,
+        back: plans.size > 1
+            ? { label: 'Voltar para os planos', onClick: () => showPlanList(user, plans) }
+            : { label: 'Voltar para os modelos', onClick: () => showTemplates(user, () => showPlan(user, plans, planId)) },
         openDay: (day: PlanDay) => showWorkout(user, plans, planId, plan, day),
     }))
 }

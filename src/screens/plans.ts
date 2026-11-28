@@ -17,8 +17,8 @@ export function planListScreen(deps: AppDeps, plans: Map<string, Plan>, onPick: 
 }
 
 export interface PlanScreenNav {
-    /** Só existe quando há mais de um plano. */
-    back?: () => void
+    /** Volta para a lista de planos ou, com um plano só, para os modelos. */
+    back?: { label: string; onClick: () => void }
     openDay: (day: PlanDay) => void
 }
 
@@ -39,7 +39,7 @@ export function planScreen(deps: AppDeps, plan: Plan, nav: PlanScreenNav): HTMLE
         ),
     )
     return shell(deps,
-        { title: plan.name, back: nav.back ? { label: 'Voltar para os planos', onClick: nav.back } : undefined },
+        { title: plan.name, back: nav.back },
         h('div', { class: 'stack' }, ...days),
     )
 }

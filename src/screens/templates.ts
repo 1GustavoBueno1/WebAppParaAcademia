@@ -4,8 +4,11 @@ import { createPlanFromTemplate } from '../data/plans.ts'
 import { h, messageBox, setBusy, setMessage } from '../ui/dom.ts'
 import { loadError, loading, shell, type AppDeps } from './shell.ts'
 
-/** Usuário sem plano: escolhe um modelo. `onCreated` recarrega os planos e navega. */
-export function templatesScreen(deps: AppDeps, onCreated: () => void): HTMLElement {
+/**
+ * Escolha de modelo. `onCreated` recarrega os planos e navega.
+ * `back` só existe quando o usuário já tem plano e veio da tela dele.
+ */
+export function templatesScreen(deps: AppDeps, onCreated: () => void, back?: () => void): HTMLElement {
     const body = h('div', { class: 'stack' }, loading('Carregando modelos…'))
 
     async function load(): Promise<void> {
@@ -63,5 +66,8 @@ export function templatesScreen(deps: AppDeps, onCreated: () => void): HTMLEleme
     }
 
     void load()
-    return shell(deps, { title: 'Escolha um modelo' }, body)
+    return shell(deps, {
+        title: 'Escolha um modelo',
+        back: back ? { label: 'Voltar para o plano', onClick: back } : undefined,
+    }, body)
 }

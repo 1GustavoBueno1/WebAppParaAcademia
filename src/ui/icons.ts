@@ -35,6 +35,10 @@ export function mailIcon(): SVGSVGElement {
     ])
 }
 
+export function chevronLeftIcon(): SVGSVGElement {
+    return lucide([['path', { d: 'm15 18-6-6 6-6' }]])
+}
+
 export function chevronRightIcon(): SVGSVGElement {
     return lucide([['path', { d: 'm9 18 6-6-6-6' }]])
 }

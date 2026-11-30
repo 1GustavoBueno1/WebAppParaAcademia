@@ -82,7 +82,8 @@ button, input, textarea { font: inherit; color: inherit; }
     background: none;
     cursor: pointer;
 }
-.bar-back { grid-column: 1; font-size: 2rem; line-height: 1; }
+.bar-back { grid-column: 1; display: inline-grid; place-items: center; padding: 0; }
+.bar-back svg { width: 24px; height: 24px; }
 .bar-out { grid-column: 3; padding-inline: 0.875rem; color: var(--muted); }
 
 .content { padding: var(--pad) var(--pad) 2rem; }
@@ -442,210 +443,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .pick-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
 .pick-cta { margin-top: 0.5rem; color: var(--plate); font-weight: 600; }
 
-/* ---------- seus planos (identidade monocromática, segunda etapa) ----------
-   Mesmos tokens do login, com escopo na tela: as outras telas logadas usam o
-   mesmo shell e seguem com a identidade antiga. */
-
-.screen.plans-screen {
-    --background: #09090B;
-    --background-secondary: #0E0E10;
-    --card: #141416;
-    --surface-elevated: #1C1C1F;
-    --border: #27272A;
-    --border-strong: #3F3F46;
-    --foreground: #FAFAFA;
-    --foreground-secondary: #A1A1AA;
-    --foreground-muted: #71717A;
-    --accent: #E4E4E7;
-    --plans-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    --plans-gutter: clamp(1rem, 4vw, 1.5rem);
-
-    position: relative;
-    isolation: isolate; /* o fundo com z-index -1 fica dentro da tela */
-    max-width: 52rem;
-    color: var(--foreground);
-    font-family: var(--plans-sans);
-    font-size: 1rem;
-    line-height: 1.5;
-}
-.plans-screen :focus-visible {
-    outline: 2px solid var(--foreground);
-    outline-offset: 2px;
-}
-
-/* fundo de estrelas */
-
-.stars {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: radial-gradient(ellipse at bottom, #18181B 0%, #09090B 65%, #050505 100%);
-}
-.stars-parallax {
-    position: absolute;
-    inset: 0;
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); /* mola lenta, sem quique */
-}
-.stars-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    background: transparent;
-    animation: stars-rise linear infinite; /* a duração vem do JS, por camada */
-    will-change: transform;
-}
-@keyframes stars-rise {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(0, calc(-1 * var(--stars-tile, 1000px)), 0); }
-}
-.stars--paused .stars-layer { animation-play-state: paused; }
-
-/* barra */
-
-.plans-screen .bar {
-    min-height: 56px;
-    padding:
-        env(safe-area-inset-top)
-        max(clamp(0.5rem, 3vw, 1rem), env(safe-area-inset-right))
-        0
-        max(var(--plans-gutter), env(safe-area-inset-left));
-    column-gap: 0; /* sem botão de voltar, o gap da coluna vazia desalinhava o título */
-    /* Opaca (sem blur, que pesa no celular) e de ponta a ponta: o box-shadow
-       estende o fundo e a linha além da coluna sem criar rolagem horizontal. */
-    border-bottom: 0;
-    background: var(--background);
-    box-shadow:
-        0 0 0 100vmax var(--background),
-        0 1px 0 100vmax rgba(250, 250, 250, 0.07);
-    clip-path: inset(0 -100vmax -1px);
-}
-.plans-screen .bar-title {
-    padding-inline: 0;
-    color: var(--foreground);
-    font-size: 1rem;
-    letter-spacing: -0.01em;
-}
-.plans-screen .bar-out {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 0.75rem;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    color: var(--foreground-secondary);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-/* Ícone LogOut do Lucide como máscara: herda a cor do texto, sem mexer no DOM do shell. */
-.plans-screen .bar-out::before {
-    content: "";
-    width: 16px;
-    height: 16px;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.plans-screen .bar-out:active {
-    border-color: var(--border);
-    background: rgba(250, 250, 250, 0.08);
-    color: var(--foreground);
-}
-
-/* conteúdo */
-
-.plans-screen .content {
-    padding:
-        clamp(1.5rem, 5vw, 2.5rem)
-        max(var(--plans-gutter), env(safe-area-inset-right))
-        calc(2.5rem + env(safe-area-inset-bottom))
-        max(var(--plans-gutter), env(safe-area-inset-left));
-}
-.plans-screen .plans-question {
-    max-width: 22ch;
-    color: var(--foreground);
-    font-family: var(--font);
-    font-size: clamp(1.5rem, 5.5vw, 2rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-}
-
-.plans-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 0.75rem;
-}
-
-/* cartão de plano */
-
-.plans-screen .plan-card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1rem;
-    min-height: 4.5rem;
-    padding: 1rem 1rem 1rem 1.125rem;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: rgba(20, 20, 22, 0.9); /* --card quase opaco: texto legível sobre as estrelas */
-    color: var(--foreground);
-    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-.plan-card-text { display: grid; gap: 0.25rem; min-width: 0; }
-.plans-screen .plan-card .pick-title {
-    font-size: 1.0625rem;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-}
-.plans-screen .plan-card .pick-sub {
-    color: var(--foreground-secondary);
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-}
-.plan-card svg {
-    color: var(--foreground-muted);
-    transition: color 150ms ease, transform 150ms ease;
-}
-/* Toque: resposta imediata, sem transição. */
-.plans-screen .plan-card:active {
-    border-color: var(--border-strong);
-    background: var(--surface-elevated);
-    transform: translateY(0);
-    transition-duration: 0s;
-}
-
-@media (hover: hover) {
-    .plans-screen .bar-out:hover {
-        border-color: var(--border);
-        background: rgba(250, 250, 250, 0.05);
-        color: var(--foreground);
-    }
-    .plans-screen .plan-card:hover {
-        border-color: var(--border-strong);
-        background: var(--surface-elevated);
-        transform: translateY(-1px);
-    }
-    .plan-card:hover svg {
-        color: var(--accent);
-        transform: translateX(2px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .stars-layer { animation: none; }
-    .stars-parallax,
-    .plans-screen .plan-card,
-    .plan-card svg,
-    .plans-screen .bar-out { transition: none; }
-    .plans-screen .plan-card:hover { transform: none; }
-}
-
 /* ---------- registro de treino ---------- */
 
 .field-date input { max-width: 14rem; }
@@ -734,6 +531,431 @@ button, input, textarea { font: inherit; color: inherit; }
     border-top: 1px solid var(--line);
 }
 .btn-save { width: 100%; min-height: 56px; font-size: 1.125rem; }
+
+/* ---------- identidade monocromática com estrelas (segunda etapa) ----------
+   Mesmos tokens do login, com escopo em .mono: o shell aplica a classe com
+   `stars: true`. Telas com .mono: carregando, seus planos, plano e registro.
+   Os modelos de treino ainda usam a identidade antiga.
+   Fica depois das regras antigas do registro para sobrescrevê-las. */
+
+.screen.mono {
+    --background: #09090B;
+    --background-secondary: #0E0E10;
+    --card: #141416;
+    --card-glass: rgba(20, 20, 22, 0.9); /* --card quase opaco: texto legível sobre as estrelas */
+    --field: rgba(9, 9, 11, 0.72);
+    --surface-elevated: #1C1C1F;
+    --border: #27272A;
+    --border-strong: #3F3F46;
+    --foreground: #FAFAFA;
+    --foreground-secondary: #A1A1AA;
+    --foreground-muted: #71717A;
+    --accent: #E4E4E7;
+    --mono-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono-gutter: clamp(1rem, 4vw, 1.5rem);
+    --mono-radius: 10px;
+
+    position: relative;
+    isolation: isolate; /* o fundo com z-index -1 fica dentro da tela */
+    color: var(--foreground);
+    font-family: var(--mono-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.screen.mono-wide { max-width: 52rem; }
+.mono :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+}
+
+/* fundo de estrelas */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at bottom, #18181B 0%, #09090B 65%, #050505 100%);
+}
+.stars-parallax {
+    position: absolute;
+    inset: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); /* mola lenta, sem quique */
+}
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: transparent;
+    animation: stars-rise linear infinite; /* a duração vem do JS, por camada */
+    will-change: transform;
+}
+@keyframes stars-rise {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, calc(-1 * var(--stars-tile, 1000px)), 0); }
+}
+.stars--paused .stars-layer { animation-play-state: paused; }
+
+/* barra */
+
+.mono .bar {
+    min-height: 56px;
+    padding:
+        env(safe-area-inset-top)
+        max(clamp(0.5rem, 3vw, 1rem), env(safe-area-inset-right))
+        0
+        max(var(--mono-gutter), env(safe-area-inset-left));
+    column-gap: 0; /* sem botão de voltar, o gap da coluna vazia desalinhava o título */
+    /* Opaca (sem blur, que pesa no celular) e de ponta a ponta: o box-shadow
+       estende o fundo e a linha além da coluna sem criar rolagem horizontal. */
+    border-bottom: 0;
+    background: var(--background);
+    box-shadow:
+        0 0 0 100vmax var(--background),
+        0 1px 0 100vmax rgba(250, 250, 250, 0.07);
+    clip-path: inset(0 -100vmax -1px);
+}
+/* Com voltar: o botão ocupa a margem e o título vem logo depois dele. */
+.mono .bar--back {
+    column-gap: 0.25rem;
+    padding-left: max(clamp(0.25rem, 2vw, 0.625rem), env(safe-area-inset-left));
+}
+.mono .bar-title {
+    padding-inline: 0;
+    color: var(--foreground);
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+.mono .bar-back,
+.mono .bar-out {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--foreground-secondary);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.mono .bar-back svg { width: 20px; height: 20px; }
+.mono .bar-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+/* Ícone LogOut do Lucide como máscara: herda a cor do texto, sem mexer no DOM do shell. */
+.mono .bar-out::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mono .bar-back:active,
+.mono .bar-out:active {
+    border-color: var(--border);
+    background: rgba(250, 250, 250, 0.08);
+    color: var(--foreground);
+}
+
+/* conteúdo */
+
+.mono .content {
+    padding:
+        clamp(1.5rem, 5vw, 2.5rem)
+        max(var(--mono-gutter), env(safe-area-inset-right))
+        calc(2.5rem + env(safe-area-inset-bottom))
+        max(var(--mono-gutter), env(safe-area-inset-left));
+}
+.mono .lead,
+.mono .state-loading,
+.mono .msg-info { color: var(--foreground-secondary); }
+.mono .state-loading { padding-inline: 0; }
+.mono .mono-question {
+    max-width: 22ch;
+    color: var(--foreground);
+    font-family: var(--font);
+    font-size: clamp(1.5rem, 5.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+/* botões */
+
+.mono .btn {
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--mono-radius);
+    background: var(--card-glass);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+.mono .btn:active:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-elevated);
+    transition-duration: 0s;
+}
+.mono .btn-primary {
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.mono .btn-primary:active:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: translateY(1px);
+}
+.mono .btn:disabled { opacity: 0.4; }
+.mono .btn-primary:disabled { opacity: 0.72; }
+/* O setBusy troca só o texto; o indicador vem do aria-busy. */
+.mono .btn[aria-busy="true"]::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: login-spin 700ms linear infinite;
+}
+
+/* mensagens */
+
+.mono .msg-error {
+    padding: 0.625rem 0.75rem;
+    border: 1px solid rgba(255, 122, 107, 0.28);
+    border-radius: 8px;
+    background: rgba(255, 122, 107, 0.07);
+    line-height: 1.4;
+}
+.mono .msg-error:empty { display: none; }
+
+/* campos */
+
+.mono .field { gap: 0.5rem; }
+.mono .field-label {
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+.mono .field input,
+.mono .field textarea,
+.mono .set-in {
+    border: 1px solid var(--border);
+    border-radius: var(--mono-radius);
+    background: var(--field);
+    color: var(--foreground);
+    caret-color: var(--foreground);
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.mono .field input,
+.mono .field textarea { font-size: 1rem; } /* ≥ 16px: o iOS não dá zoom ao focar */
+.mono .field input::placeholder,
+.mono .field textarea::placeholder,
+.mono .set-in::placeholder { color: var(--foreground-muted); }
+.mono .field input:focus,
+.mono .field textarea:focus,
+.mono .set-in:focus {
+    outline: none;
+    border-color: var(--foreground-secondary);
+    background: rgba(9, 9, 11, 0.85);
+    box-shadow: 0 0 0 1px var(--foreground-secondary);
+}
+.mono [aria-invalid="true"]:focus { box-shadow: 0 0 0 1px var(--error); }
+
+/* cartões (planos e dias) */
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+}
+
+.mono .pick {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card-glass);
+    color: var(--foreground);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.mono .pick-title {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.mono .pick-sub {
+    color: var(--foreground-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.mono .pick svg {
+    flex: none;
+    color: var(--foreground-muted);
+    transition: color 150ms ease, transform 150ms ease;
+}
+/* Toque: resposta imediata, sem transição. */
+.mono .pick:active {
+    border-color: var(--border-strong);
+    background: var(--surface-elevated);
+    transform: translateY(0);
+    transition-duration: 0s;
+}
+
+.mono .plan-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 1rem 1rem 1rem 1.125rem;
+}
+.plan-card-text { display: grid; gap: 0.25rem; min-width: 0; }
+
+/* Dia do plano: a chamada fica no rodapé mesmo quando o vizinho da grade é mais alto. */
+.mono .pick-day {
+    grid-template-rows: auto 1fr auto;
+    gap: 0.75rem;
+    padding: 1.125rem 1.125rem 0;
+    overflow: hidden; /* o rodapé encosta nas bordas arredondadas */
+}
+.mono .pick-list { align-content: start; gap: 0.375rem; }
+.mono .pick-row {
+    color: var(--foreground-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+.mono .pick-row .num { flex: none; color: var(--foreground-muted); }
+.mono .pick-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 -1.125rem;
+    padding: 0.875rem 1.125rem;
+    border-top: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+@media (hover: hover) {
+    .mono .bar-back:hover,
+    .mono .bar-out:hover {
+        border-color: var(--border);
+        background: rgba(250, 250, 250, 0.05);
+        color: var(--foreground);
+    }
+    .mono .pick:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-elevated);
+        transform: translateY(-1px);
+    }
+    .mono .pick:hover svg {
+        color: var(--accent);
+        transform: translateX(2px);
+    }
+    .mono .btn:hover:not(:disabled) { border-color: var(--border-strong); }
+    .mono .btn-primary:hover:not(:disabled) { border-color: var(--accent); background: var(--accent); }
+    .mono .field input:hover:not(:focus),
+    .mono .field textarea:hover:not(:focus),
+    .mono .set-in:hover:not(:focus) { border-color: var(--border-strong); }
+    .mono .set-done:not([aria-pressed="true"]):hover { border-color: var(--foreground-secondary); color: var(--foreground); }
+}
+
+/* registro de treino */
+
+.mono .ex {
+    gap: 1rem;
+    padding: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card-glass);
+}
+.mono .ex-name {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+.mono .ex-target {
+    color: var(--foreground-secondary);
+    font-size: 0.9375rem;
+}
+.mono .ex-info dt {
+    color: var(--foreground-muted);
+    font-size: 0.875rem;
+}
+.mono .ex-info dd { color: var(--foreground-secondary); font-size: 0.9375rem; }
+.mono .ex-suggest dd { color: var(--foreground); font-size: 1.0625rem; font-weight: 600; }
+.mono .ex-notes { color: var(--foreground-muted); font-size: 0.875rem; }
+
+.mono .sets-head {
+    color: var(--foreground-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+.mono .set-n { color: var(--foreground-muted); }
+.mono .set-in { font-size: 1.25rem; }
+.mono .set-rir { color: var(--foreground-secondary); font-size: 1.0625rem; }
+
+/* O ✓ segue sendo uma anilha, agora em giz: vazia até a série ser feita. */
+.mono .set-done {
+    border: 1.5px solid var(--border-strong);
+    color: var(--foreground-muted);
+    font-size: 1.375rem;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.mono .set-done[aria-pressed="true"] {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: inset 0 0 0 5px var(--foreground), inset 0 0 0 6.5px rgba(9, 9, 11, 0.22);
+}
+.mono .set.is-done .set-in {
+    border-color: rgba(250, 250, 250, 0.22);
+    background: rgba(250, 250, 250, 0.06);
+}
+
+.mono .savebar {
+    margin-inline: 0;
+    padding-inline: 0;
+    border-top: 0;
+    background: var(--background);
+    /* Mesmo truque da barra de cima: fundo e linha de ponta a ponta. */
+    box-shadow:
+        0 0 0 100vmax var(--background),
+        0 -1px 0 100vmax rgba(250, 250, 250, 0.07);
+    clip-path: inset(-1px -100vmax 0);
+}
+.mono .btn-save { width: 100%; min-height: 52px; font-size: 1.0625rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .stars-layer { animation: none; }
+    .stars-parallax,
+    .mono .pick,
+    .mono .pick svg,
+    .mono .btn,
+    .mono .bar-back,
+    .mono .bar-out,
+    .mono .set-in,
+    .mono .set-done,
+    .mono .field input,
+    .mono .field textarea { transition: none; }
+    .mono .pick:hover { transform: none; }
+    .mono .btn[aria-busy="true"]::before { animation: none; border-right-color: currentColor; opacity: 0.5; }
+}
 
 /* ---------- aviso rápido ---------- */
 

@@ -65,7 +65,7 @@ async function enter(user: User): Promise<void> {
     let isCurrent: () => boolean = () => false
     show(c => {
         isCurrent = c
-        return shell(depsFor(user, c), { title: 'Treino' }, loading())
+        return shell(depsFor(user, c), { title: 'Treino', stars: true }, loading())
     })
 
     // Não é erro de login: os dados do app não dependem desse documento.
@@ -77,7 +77,7 @@ async function enter(user: User): Promise<void> {
     if (!isCurrent()) return
     if (!r.ok) {
         const message = r.message
-        show(c => shell(depsFor(user, c), { title: 'Treino' }, loadError(message, () => void enter(user))))
+        show(c => shell(depsFor(user, c), { title: 'Treino', stars: true }, loadError(message, () => void enter(user))))
         return
     }
     routePlans(user, r.data)

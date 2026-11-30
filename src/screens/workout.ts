@@ -226,5 +226,6 @@ export function workoutScreen(deps: AppDeps, plan: Plan, day: PlanDay, nav: Work
         title: day.name,
         back: { label: `Voltar para ${plan.name}`, onClick: () => { if (confirmLeave()) nav.back() } },
         confirmLeave,
+        stars: true,
     }, body)
 }

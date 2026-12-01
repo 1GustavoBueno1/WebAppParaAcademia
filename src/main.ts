@@ -6,6 +6,7 @@ import { ensureUserDoc } from './data/users.ts'
 import { loadPlans } from './data/reads.ts'
 import { authErrorMessage } from './ui/authErrors.ts'
 import { toast } from './ui/dom.ts'
+import { browserDraftStore, clearDraft, readDraft } from './ui/workoutDraft.ts'
 import { loginScreen, signupScreen } from './screens/auth.ts'
 import { loadError, loading, shell, type AppDeps } from './screens/shell.ts'
 import { templatesScreen } from './screens/templates.ts'
@@ -80,7 +81,27 @@ async function enter(user: User): Promise<void> {
         show(c => shell(depsFor(user, c), { title: 'Treino', stars: true }, loadError(message, () => void enter(user))))
         return
     }
+    if (resumeWorkout(user, r.data)) return
     routePlans(user, r.data)
+}
+
+/**
+ * Se a página recarregou no meio de um treino (no celular o navegador descarta abas
+ * em segundo plano), volta direto para ele. O rascunho é apagado se o plano ou o dia
+ * não existirem mais.
+ */
+function resumeWorkout(user: User, plans: Map<string, Plan>): boolean {
+    const store = browserDraftStore()
+    const draft = readDraft(store, user.uid)
+    if (draft === null) return false
+    const plan = plans.get(draft.planId)
+    const day = plan?.days.find(d => d.id === draft.dayId)
+    if (plan === undefined || day === undefined) {
+        clearDraft(store, user.uid)
+        return false
+    }
+    showWorkout(user, plans, draft.planId, plan, day)
+    return true
 }
 
 function routePlans(user: User, plans: Map<string, Plan>): void {
@@ -120,7 +141,7 @@ function showPlan(user: User, plans: Map<string, Plan>, planId: string): void {
 }
 
 function showWorkout(user: User, plans: Map<string, Plan>, planId: string, plan: Plan, day: PlanDay): void {
-    show(c => workoutScreen(depsFor(user, c), plan, day, {
+    show(c => workoutScreen(depsFor(user, c), plan, planId, day, {
         back: () => showPlan(user, plans, planId),
         saved: () => showPlan(user, plans, planId),
     }))
